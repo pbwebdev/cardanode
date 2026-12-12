@@ -38,6 +38,14 @@ npm run migrate    # WXR → src/content/posts/*.md (Phase 1)
 npm run media      # pull 378 media originals (Phase 1)
 ```
 
+## compare/
+
+`compare/` holds the ADAOZ relay comparison dashboard, served from `compare.cardanode.com.au` by its own Worker. See [`compare/README.md`](compare/README.md).
+
+## Privacy and analytics
+
+Google Analytics 4 is consent-gated. The tag loads only after a visitor chooses Accept on the cookie banner (`src/static/scripts/consent.js`), and the choice is saved in one `cn_consent` cookie shared with the compare site. The privacy page is at `/privacy/`.
+
 ## Cloudflare secrets
 
 Set once per environment with `wrangler secret put <NAME>`:

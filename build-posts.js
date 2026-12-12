@@ -522,6 +522,7 @@ function renderHtmlSitemap() {
     <h2>Site & tooling</h2>
     <ul class="sitemap-list">
       <li><a href="/sitemap.xml">XML sitemap (/sitemap.xml)</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/robots.txt">robots.txt</a></li>
       <li><a href="/llms.txt">llms.txt</a> — AI / LLM crawler summary</li>
     </ul>
@@ -563,6 +564,7 @@ const today = new Date().toISOString().slice(0, 10);
 sitemapUrls.push({ loc: `${SITE}/`, lastmod: today, priority: "1.0", changefreq: "weekly" });
 sitemapUrls.push({ loc: `${SITE}/blog/`, lastmod: today, priority: "0.9", changefreq: "weekly" });
 sitemapUrls.push({ loc: `${SITE}/sitemap/`, lastmod: today, priority: "0.3", changefreq: "weekly" });
+sitemapUrls.push({ loc: `${SITE}/privacy/`, lastmod: today, priority: "0.3", changefreq: "yearly" });
 
 for (let p = 2; p <= totalPages; p++) {
   sitemapUrls.push({ loc: `${SITE}/blog/page/${p}/`, lastmod: today, priority: "0.6", changefreq: "weekly" });

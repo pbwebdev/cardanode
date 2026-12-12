@@ -19,13 +19,30 @@
   // real person; well under a bot's firehose.
   "ratelimits": [
     { "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
-  ]
+  ],
 
-  // Custom domain `dev.cardanode.com.au` is attached via the Cloudflare
-  // dashboard (Workers & Pages → cardanode → Domains & Routes → Add).
-  // Wrangler-driven `routes` with `custom_domain: true` requires the API
-  // token to have Workers Routes:Edit + DNS:Edit on the zone, which the
-  // current token doesn't carry. Easier to wire it once in the dashboard.
+  // Dev environment: a separate Worker named `cardanode-dev` for trying changes
+  // before they reach the live site. Deploy it with `npx wrangler deploy --env dev`.
+  // Plain `npx wrangler deploy` still deploys the production Worker above.
+  // Bindings are not inherited by environments, so the rate limit is repeated.
+  // The dev Worker has no secrets, so the contact form, YouTube and Blockfrost
+  // features fall back to their defaults.
+  "env": {
+    "dev": {
+      "name": "cardanode-dev",
+      "workers_dev": true,
+      "ratelimits": [
+        { "name": "CONTACT_LIMITER", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+      ],
+      "routes": [
+        { "pattern": "dev.cardanode.com.au", "custom_domain": true }
+      ]
+    }
+  }
+
+  // Production deploy: `npx wrangler deploy --env=""`. Plain `npx wrangler deploy`
+  // also deploys production, and prints a harmless multiple-environments warning.
+  // The dev Worker is served at dev.cardanode.com.au by the `routes` entry in env.dev.
   //
   // Secrets (set via `wrangler secret put <NAME>`):
   //   FORM_SECRET         — OPTIONAL; HMAC key for /api/contact tokens. If not
