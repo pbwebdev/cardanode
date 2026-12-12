@@ -22,13 +22,12 @@
       "database_id": "103ddf11-4236-41e7-b55f-9f37a38bc02f",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
 
-  // Custom domain: add this block (and a comma after the d1_databases array)
-  // only after Peter approves going live on compare.cardanode.com.au.
-  //
-  // "routes": [{ "pattern": "compare.cardanode.com.au", "custom_domain": true }]
-  //
+  // Custom domain, approved by Peter on 12 Dec 2026. Keep workers_dev on:
+  // the relay loggers post to /api/ingest on the workers.dev URL.
+  "routes": [{ "pattern": "compare.cardanode.com.au", "custom_domain": true }]
+
   // Secrets (set with `wrangler secret put <NAME>`, never commit values):
   //   INGEST_TOKEN_AMARU    token the Amaru logger sends (label amaru)
   //   INGEST_TOKEN_CLASSIC  token the Classic logger sends (label classic)

@@ -62,7 +62,7 @@ npm run deploy             # builds, then wrangler deploy
 
 Secrets (names only, set with `wrangler secret put <NAME>`): `INGEST_TOKEN_AMARU`, `INGEST_TOKEN_CLASSIC`. A label with no secret set cannot write.
 
-The custom domain `compare.cardanode.com.au` is a commented block in `wrangler.jsonc`. Add it only after approval.
+The Worker serves `compare.cardanode.com.au` (a custom domain in `wrangler.jsonc`) and keeps its workers.dev URL, because the relay loggers post to `/api/ingest` there.
 
 ## Connect a node
 
