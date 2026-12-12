@@ -1,0 +1,24 @@
+{
+  "name": "cardanode-compare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "compare.cardanode.com.au: ADAOZ relay comparison dashboard (Cloudflare Worker, D1, static front end).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "npm run build && wrangler dev",
+    "test": "node --test test/*.test.js",
+    "migrate:local": "wrangler d1 migrations apply cardanode-compare --local",
+    "migrate:remote": "wrangler d1 migrations apply cardanode-compare --remote",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "wrangler": "^4.40.0"
+  },
+  "dependencies": {
+    "@cf-wasm/og": "^0.5.0",
+    "@fontsource/mulish": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1"
+  }
+}

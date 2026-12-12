@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+public/
+src/version-data.js
+.dev.vars

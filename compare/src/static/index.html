@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<!--
+
+███╗   ███╗███████╗███████╗██╗  ██╗    ██╗    ██╗██╗████████╗██╗  ██╗    ██╗   ██╗███████╗
+████╗ ████║██╔════╝██╔════╝██║  ██║    ██║    ██║██║╚══██╔══╝██║  ██║    ██║   ██║██╔════╝
+██╔████╔██║█████╗  ███████╗███████║    ██║ █╗ ██║██║   ██║   ███████║    ██║   ██║███████╗
+██║╚██╔╝██║██╔══╝  ╚════██║██╔══██║    ██║███╗██║██║   ██║   ██╔══██║    ██║   ██║╚════██║
+██║ ╚═╝ ██║███████╗███████║██║  ██║    ╚███╔███╔╝██║   ██║   ██║  ██║    ╚██████╔╝███████║
+╚═╝     ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝     ╚══╝╚══╝ ╚═╝   ╚═╝   ╚═╝  ╚═╝     ╚═════╝ ╚══════╝
+
+Built by Mesh With Us
+https://meshwithus.com.au
+
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amaru vs cardano-node: ADAOZ relay comparison | cardanode</title>
+<meta name="description" content="Two ADAOZ Cardano relays, one running Amaru and one running cardano-node, measured every 5 minutes: block delay, uptime, CPU, RAM, bandwidth and monthly server cost.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="build-sha" content="dev">
+<link rel="canonical" href="https://compare.cardanode.com.au/">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cardanode">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Amaru vs cardano-node: two ADAOZ relays, measured every 5 minutes">
+<meta property="og:description" content="Two ADAOZ Cardano relays, one running Amaru and one running cardano-node, measured every 5 minutes: block delay, uptime, CPU, RAM, bandwidth and monthly server cost.">
+<meta property="og:url" content="https://compare.cardanode.com.au/">
+<meta property="og:image" content="https://compare.cardanode.com.au/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Summary card comparing two ADAOZ Cardano relays, Classic running cardano-node and Amaru running Amaru, with monthly cost and block delay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@astroboysoup">
+<meta name="twitter:title" content="Amaru vs cardano-node: two ADAOZ relays, measured every 5 minutes">
+<meta name="twitter:description" content="Two ADAOZ Cardano relays, one running Amaru and one running cardano-node, measured every 5 minutes: block delay, uptime, CPU, RAM, bandwidth and monthly server cost.">
+<meta name="twitter:image" content="https://compare.cardanode.com.au/og-default.png">
+<meta name="twitter:image:alt" content="Summary card comparing two ADAOZ Cardano relays, Classic running cardano-node and Amaru running Amaru, with monthly cost and block delay">
+
+<link rel="stylesheet" href="/styles/compare.css">
+<script src="/scripts/consent.js" data-ga4="G-1FWHHBND1N" data-privacy-url="/privacy/" defer></script>
+<script type="module" src="/scripts/app.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://compare.cardanode.com.au/#webpage",
+      "url": "https://compare.cardanode.com.au/",
+      "name": "Amaru vs cardano-node: ADAOZ relay comparison",
+      "description": "Two ADAOZ Cardano relays, one running Amaru and one running cardano-node, measured every 5 minutes: block delay, uptime, CPU, RAM, bandwidth and monthly server cost.",
+      "inLanguage": "en-AU",
+      "isPartOf": { "@type": "WebSite", "name": "cardanode", "url": "https://cardanode.com.au/" }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://compare.cardanode.com.au/#dataset",
+      "name": "ADAOZ relay measurements: Amaru vs cardano-node",
+      "description": "Readings taken every 5 minutes from two ADAOZ Cardano mainnet relays, Classic running cardano-node and Amaru running Amaru: block delay, uptime, CPU, RAM, disk, bandwidth, tip lag and peer connections.",
+      "url": "https://compare.cardanode.com.au/",
+      "inLanguage": "en-AU",
+      "creator": { "@type": "Person", "name": "Peter Bui", "url": "https://cardanode.com.au/" },
+      "temporalCoverage": "2026-12-12/..",
+      "isAccessibleForFree": true,
+      "variableMeasured": [
+        { "@type": "PropertyValue", "name": "Block delay", "unitText": "ms" },
+        { "@type": "PropertyValue", "name": "Uptime", "unitText": "percent" },
+        { "@type": "PropertyValue", "name": "CPU used by the node", "unitText": "cores" },
+        { "@type": "PropertyValue", "name": "RAM used by the node", "unitText": "GB" },
+        { "@type": "PropertyValue", "name": "Disk used", "unitText": "GB" },
+        { "@type": "PropertyValue", "name": "Bandwidth", "unitText": "MB per hour" },
+        { "@type": "PropertyValue", "name": "Tip lag", "unitText": "seconds" },
+        { "@type": "PropertyValue", "name": "Peer connections" }
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://compare.cardanode.com.au/api/summary?range=all"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/json" id="initial-summary">null</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="https://cardanode.com.au/">cardanode</a>
+    <p class="header-label">ADAOZ relay comparison</p>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Amaru vs cardano-node: two ADAOZ relays, measured every 5 minutes</h1>
+      <p class="lede">ADAOZ runs two Cardano mainnet relays side by side. Classic runs cardano-node, written in Haskell. Amaru runs Amaru, a newer Cardano node written in Rust that is still early software. The same logger checks both servers every 5 minutes, and this page shows what it measures.</p>
+      <p class="status-line" id="status-line">Waiting for the first readings.</p>
+    </section>
+
+    <div class="controls">
+      <fieldset class="range" id="range-control">
+        <legend>Show figures for</legend>
+        <div class="segmented">
+          <input type="radio" name="range" id="range-24h" value="24h"><label for="range-24h">24 hours</label>
+          <input type="radio" name="range" id="range-7d" value="7d" checked><label for="range-7d">7 days</label>
+          <input type="radio" name="range" id="range-30d" value="30d"><label for="range-30d">30 days</label>
+          <input type="radio" name="range" id="range-all" value="all"><label for="range-all">All</label>
+        </div>
+      </fieldset>
+      <p class="note">Times are in your local time zone.</p>
+    </div>
+
+    <div class="load-error" id="load-error" role="alert" hidden>
+      <p id="load-error-text">Couldn't load the latest figures. Try again shortly.</p>
+      <button type="button" class="btn" id="retry-btn">Retry</button>
+    </div>
+
+    <div class="scoped" id="scoped" aria-busy="false">
+
+      <section aria-labelledby="figures-title">
+        <h2 id="figures-title" class="sr-only">Figures for each relay</h2>
+        <div class="cards" id="cards">
+          <noscript><p class="note">The figures need JavaScript. The same data is available as JSON from the links under How we measure.</p></noscript>
+        </div>
+      </section>
+
+      <section class="charts" aria-labelledby="charts-title">
+        <h2 id="charts-title">Over time</h2>
+        <div class="chart-grid" id="chart-grid"></div>
+
+        <section class="events" aria-labelledby="events-title">
+          <h3 id="events-title">Restarts and upgrades</h3>
+          <div id="events-body"><p class="note">None in this range.</p></div>
+        </section>
+      </section>
+
+    </div>
+
+    <section class="prose" aria-labelledby="measure-title">
+      <h2 id="measure-title">How we measure</h2>
+      <p>A small logger on each server takes a reading every 5 minutes and sends it here. Both servers run the same logger. It records the node's own CPU and memory, the whole server's memory and network traffic, disk use, peer connections, the node's chain tip and block timing. It doesn't record IP addresses.</p>
+      <p>Block delay is measured differently on each node. For each block it receives, Amaru logs the time from the start of the block's slot to when it adopted the block. We take the median and 95th percentile for each 5-minute window and count the share of blocks within 1, 3 and 5 seconds. cardano-node reports a rolling share of recent blocks fetched within 1, 3 and 5 seconds of their slot, and the delay of the latest block. A node adopts a block after it fetches it, so the two figures are close but not identical. Running the same measurement on both nodes would give a like-for-like comparison, and we may add that later.</p>
+      <p>Block delay leaves out catch-up. When a node starts, it first fetches the blocks it missed, and those arrive minutes after their slot. So the block delay figures skip readings from a node's first 15 minutes after it starts, readings where it was more than 3 minutes behind the chain, and readings that include an Amaru block adopted more than 2 minutes after its slot. Restarts still show in uptime and the restart count.</p>
+      <p>On the cards, Amaru's median and 95th percentile are the middle values of the hourly figures for the range.</p>
+      <p>Uptime is the share of 5-minute checks where the node process was running. A check that never arrived, for example while a server was rebooting, isn't counted either way.</p>
+      <p>Bandwidth and server RAM are whole-server figures, so they include anything else running on that server. CPU and RAM used by the node count only the node's own process.</p>
+      <p>The two servers are different sizes and may sit in different places on the network, which affects block delay and peer connections. Amaru is early software and changes often. These are one stake pool operator's real-world readings, not a lab benchmark.</p>
+      <p>Monthly price is what each server costs to run, in US dollars.</p>
+      <p>Readings taken less than 60 seconds after the one before (manual test runs) are left out of the figures.</p>
+      <p>The figures are also available as JSON: <a href="/api/summary?range=all">summary</a> and <a href="/api/series?range=all">series</a>.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclosure">I am a Cardano and Midnight Ambassador and a Cardano stake pool operator. My company is funded by Draper Dragon, and I work for AlphaGrowth on Cardano PRIME.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://cardanode.com.au/">cardanode.com.au</a>
+      <a href="https://cardanode.com.au/#delegate">ADAOZ stake pool</a>
+      <a href="/privacy/">Privacy</a>
+      <button type="button" class="consent-settings" data-consent-settings>Cookie settings</button>
+      <a href="https://meshwithus.com.au">Built by Mesh With Us</a>
+    </nav>
+    <p class="copyright">&copy; <span id="year">2026</span> cardanode.com.au. Build <code id="build-sha">dev</code></p>
+  </div>
+</footer>
+</body>
+</html>

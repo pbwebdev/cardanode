@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cardanode-compare",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "observability": {
+    "enabled": true
+  },
+  "workers_dev": true,
+  "vars": {
+    "PROD_HOST": "compare.cardanode.com.au"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cardanode-compare",
+      "database_id": "103ddf11-4236-41e7-b55f-9f37a38bc02f",
+      "migrations_dir": "migrations"
+    }
+  ]
+
+  // Custom domain: add this block (and a comma after the d1_databases array)
+  // only after Peter approves going live on compare.cardanode.com.au.
+  //
+  // "routes": [{ "pattern": "compare.cardanode.com.au", "custom_domain": true }]
+  //
+  // Secrets (set with `wrangler secret put <NAME>`, never commit values):
+  //   INGEST_TOKEN_AMARU    token the Amaru logger sends (label amaru)
+  //   INGEST_TOKEN_CLASSIC  token the Classic logger sends (label classic)
+}
