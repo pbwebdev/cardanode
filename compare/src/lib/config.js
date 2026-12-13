@@ -5,6 +5,10 @@ export const NODES = {
 };
 export const NODE_ORDER = ['classic', 'amaru'];
 
+// Ledger storage line on the social card, e.g. 'in memory' or 'on disk (LSM)'.
+// null hides the line. Set it only once the setup is confirmed.
+export const LEDGER = { classic: null, amaru: null };
+
 // Delay source is derived from the token's label, never trusted from the logger.
 export const DELAY_SOURCE = { amaru: 'amaru-adopt', classic: 'cardano-node-fetch-cdf' };
 

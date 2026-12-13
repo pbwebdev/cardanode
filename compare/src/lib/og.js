@@ -18,13 +18,14 @@ async function loadFonts(env) {
   return fonts;
 }
 
-export async function renderOgPng(summary, opts = {}) {
+// card: figures from lib/card.js cardFigures().
+export async function renderOgPng(card, opts = {}) {
   try {
-    if (!summary || !summary.nodes || !summary.nodes.classic || !summary.nodes.amaru) return null;
+    if (!card || !card.nodes || !card.nodes.classic || !card.nodes.amaru) return null;
     const { env, date } = opts;
     if (!env || !env.ASSETS) return null;
     const fonts = await loadFonts(env);
-    const res = await ImageResponse.async(buildCard(summary, date, 'live'), {
+    const res = await ImageResponse.async(buildCard(card, date, 'live'), {
       width: OG_WIDTH,
       height: OG_HEIGHT,
       format: 'png',

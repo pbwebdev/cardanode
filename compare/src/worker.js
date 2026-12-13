@@ -19,6 +19,8 @@ import { hasLabelMismatch } from './lib/validate.js';
 import { processIngest } from './lib/ingest.js';
 import { getSummary, getSeries, parseRange } from './lib/api.js';
 import { escapeJsonForScript, ogDate, validOgDate, stampedUrl, robotsTxt, sitemapXml } from './lib/html.js';
+import { cardFigures } from './lib/card.js';
+import { OG_DESIGN } from './lib/og-template.js';
 
 const DEFAULT_PROD_HOST = 'compare.cardanode.com.au';
 
@@ -203,17 +205,22 @@ async function handleOg(request, env, ctx, url, date) {
   // A date after today (UTC+10) would be cached with today's numbers, so it is never cached.
   const future = date > ogDate(Date.now());
   const cache = future ? null : edgeCache();
-  const key = cache ? new Request(`${url.origin}/og/${date}.png`) : null;
+  // The design number is in the key, so a new design never serves an old cached card.
+  const key = cache ? new Request(`${url.origin}/og/${date}.png?design=${OG_DESIGN}`) : null;
   if (cache) {
     const hit = await cache.match(key);
     if (hit) return hit;
   }
   let png = null;
   try {
-    const summary = JSON.parse(await cachedJson('summary', env, ctx, url.origin, '7d'));
+    const [summary, series] = await Promise.all([
+      cachedJson('summary', env, ctx, url.origin, '7d'),
+      cachedJson('series', env, ctx, url.origin, '7d'),
+    ]);
+    const card = cardFigures(JSON.parse(summary), JSON.parse(series));
     // Loaded on demand: keeps the wasm renderer out of every other request and out of Node tests.
     const { renderOgPng } = await import('./lib/og.js');
-    png = await renderOgPng(summary, { date, env });
+    png = await renderOgPng(card, { date, env });
   } catch (err) {
     console.error('og render failed', err && err.name, err && err.message);
   }
@@ -269,7 +276,8 @@ async function transformHtml(res, request, env, ctx, url) {
   const sha = VERSION.sha;
   const prod = isProd(env, url);
   const origin = prod ? `https://${prodHost(env)}` : url.origin;
-  const ogUrl = `${origin}/og/${ogDate(Date.now())}.png`;
+  // ?v changes with the design, so social sites fetch the new card the same day.
+  const ogUrl = `${origin}/og/${ogDate(Date.now())}.png?v=${OG_DESIGN}`;
   const isIndex = url.pathname === '/' || url.pathname === '/index.html';
 
   let initial = null;
