@@ -31,6 +31,7 @@ test('the shipped notes follow the writing rules', () => {
     assert.ok(!/\s-\s/.test(t), 'no hyphen used as a dash: ' + t);
     assert.ok(!/\b\d{1,3}(\.\d{1,3}){3}\b/.test(t), 'no IP addresses: ' + t);
     assert.ok(!/\b(prevent|prevents|guarantee|guarantees|ensures|eliminates|will never)\b/i.test(t), 'no absolute claim words: ' + t);
+    assert.ok(!/\bswap\b/i.test(t), 'no mention of swap (Peter, 13 Dec 2026): ' + t);
   }
 });
 
@@ -107,7 +108,7 @@ test('series carries the notes in range and the event labels', () => {
   assert.equal(s.notes[0].heading, 'Classic out of sync for about 5 hours');
   assert.equal(s.notes[0].start, sec('2026-12-12T22:25:42Z'));
   // a 24h range that starts after the note ends leaves it out
-  const later = sec('2026-12-15T00:00:00Z');
+  const later = sec('2027-01-15T00:00:00Z');
   const s2 = buildSeries({ range: '24h', from: later - 86400, nowS: later, hourlyByLabel: {}, rawByLabel: {}, events: [], notes });
   assert.deepEqual(s2.notes, []);
   // without notes the series still has an empty list

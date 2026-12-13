@@ -34,6 +34,10 @@ Every host except `PROD_HOST` is served with `noindex, nofollow` (header and met
 
 Notes explain something in the data, such as an outage, and show in the Restarts and upgrades list in time order with the events. They live in `src/notes-data.js` (the field list is at the top of that file). A note can also add a short label to the restart or upgrade events it explains. To add one, edit that file, run `npm test` (it checks every note), then build and deploy. No code change is needed.
 
+## Share card
+
+`/og/<date>.png` is drawn daily from the 7d summary and series (`src/lib/card.js`, `src/lib/og-template.js`). Node RAM and CPU are the median of hourly readings; blocks within 1 s comes from the summary. `LEDGER` in `src/lib/config.js` sets the ledger line for each relay as a history: after a change, that relay's node RAM and CPU count only from the first full hour after it settled, and the card says since when, until 7 days have passed. Each change needs a note in `src/notes-data.js` with the same times (a test checks this). Bump `OG_DESIGN` when the design changes, so caches fetch the new card.
+
 ## Local development
 
 Run from this folder. Needs Node 22.

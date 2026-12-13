@@ -5,9 +5,22 @@ export const NODES = {
 };
 export const NODE_ORDER = ['classic', 'amaru'];
 
-// Ledger storage line on the social card, e.g. 'in memory' or 'on disk (LSM)'.
-// null hides the line. Set it only once the setup is confirmed.
-export const LEDGER = { classic: null, amaru: null };
+// Where each relay keeps its ledger, for the LEDGER line on the social card.
+// A history: each entry applies from `from` (UTC, ISO ending in Z; null for
+// the start). `settled` is the first reading back at the tip after a change.
+// From `settled` until 7 days have passed, the card counts that relay's node
+// RAM and CPU only from the first full hour after it, and says so on the card.
+// Amaru keeps its ledger in an on-disk store (checked 14 Dec 2026).
+// The notes for these changes are in src/notes-data.js and must use the same times.
+export const LEDGER = {
+  classic: [
+    { from: null, value: 'in memory' },
+    // PLACEHOLDER times (a date that has not come yet, so nothing shows early):
+    // replace with the real switch time and back-at-tip time before this goes live.
+    { from: '2026-12-31T00:00:00Z', settled: '2026-12-31T00:30:00Z', value: 'on disk (LSM)' },
+  ],
+  amaru: [{ from: null, value: 'on disk' }],
+};
 
 // Delay source is derived from the token's label, never trusted from the logger.
 export const DELAY_SOURCE = { amaru: 'amaru-adopt', classic: 'cardano-node-fetch-cdf' };

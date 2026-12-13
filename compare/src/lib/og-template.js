@@ -16,7 +16,7 @@ export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
 // Bump when the design changes, so caches and social sites fetch the new card.
-export const OG_DESIGN = 2;
+export const OG_DESIGN = 3;
 
 // Series colours from the site palette (dark mode). Used for shapes only,
 // never for text.
@@ -76,6 +76,17 @@ export function fmtPct(v) {
   return isNum(v) ? `${v.toFixed(1)}%` : 'No data';
 }
 
+// Unix seconds to "since 14 Dec, 5 pm AEST" (UTC+10, like the card's date).
+export function fmtSince(ts) {
+  if (!isNum(ts)) return '';
+  const d = new Date((ts + 10 * 3600) * 1000);
+  const hr = d.getUTCHours();
+  const mins = d.getUTCMinutes();
+  const h12 = hr % 12 === 0 ? 12 : hr % 12;
+  const time = mins ? `${h12}:${String(mins).padStart(2, '0')}` : `${h12}`;
+  return `since ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}, ${time} ${hr < 12 ? 'am' : 'pm'} AEST`;
+}
+
 const label = (str) => text({ fontSize: 16, fontWeight: 700, letterSpacing: 2.2, color: FAINT }, str);
 
 function keyShape(node) {
@@ -116,10 +127,11 @@ function costBar(node, price, unit, maxPrice) {
   return h('div', { display: 'flex', width: full, flexShrink: 0 }, tiles);
 }
 
-function cell(width, name, value) {
+function cell(width, name, value, note) {
   return h('div', { display: 'flex', flexDirection: 'column', width, flexShrink: 0 },
     label(name),
     text({ fontSize: 28, fontWeight: 700, color: WHITE, marginTop: 2 }, value),
+    note ? text({ fontSize: 15, color: SOFT, marginTop: 0 }, note) : null,
   );
 }
 
@@ -130,17 +142,19 @@ function row(id, n, unit, maxPrice, mode, first) {
   const plan = `${spec.cpu} CPU · ${spec.ram_gb} GB RAM · ${spec.disk_gb} GB disk`;
   const cells = [];
   if (mode !== 'default') {
+    // A shorter window (after a ledger change) is named under the figure.
+    const since = isNum(n.usage_from) ? fmtSince(n.usage_from) : null;
     cells.push(
-      cell(220, 'NODE RAM', fmtGb(n.rss_gb)),
-      cell(250, 'NODE CPU', fmtCores(n.cpu_cores)),
-      cell(290, 'BLOCKS WITHIN 1 S', fmtPct(n.within1_pct)),
+      cell(220, 'NODE RAM', fmtGb(n.rss_gb), since),
+      cell(250, 'NODE CPU', fmtCores(n.cpu_cores), since),
+      cell(290, 'BLOCKS WITHIN 1 S', fmtPct(n.within1_pct), since ? 'last 7 days' : null),
     );
     if (n.ledger) cells.push(cell(260, 'LEDGER', n.ledger));
   }
 
   return h('div', {
     display: 'flex', flexDirection: 'column',
-    paddingTop: first ? 0 : 16, marginTop: first ? 0 : 16,
+    paddingTop: first ? 0 : 13, marginTop: first ? 0 : 13,
     borderTopWidth: first ? 0 : 1, borderTopStyle: 'solid', borderTopColor: RULE,
   },
     h('div', { display: 'flex', alignItems: 'flex-start' },
@@ -184,7 +198,7 @@ export function buildCard(card, date, mode = 'live') {
 
   return h('div', {
     display: 'flex', flexDirection: 'column', width: OG_WIDTH, height: OG_HEIGHT,
-    padding: '38px 60px 32px', backgroundImage: BG, fontFamily: 'Mulish', color: WHITE,
+    padding: '32px 60px 28px', backgroundImage: BG, fontFamily: 'Mulish', color: WHITE,
   },
     // brand and range
     h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
@@ -196,7 +210,7 @@ export function buildCard(card, date, mode = 'live') {
       text({ fontSize: 17, fontWeight: 700, letterSpacing: 2.2, color: SOFT }, when),
     ),
     // headline
-    text({ fontSize: 18, fontWeight: 700, letterSpacing: 2.6, color: SOFT, marginTop: 26 },
+    text({ fontSize: 18, fontWeight: 700, letterSpacing: 2.6, color: SOFT, marginTop: 22 },
       'AMARU VS CARDANO-NODE · TWO ADAOZ MAINNET RELAYS'),
     h('div', { display: 'flex', alignItems: 'baseline', marginTop: 0 },
       text({ fontFamily: 'Poppins', fontWeight: 700, fontSize: 78, color: WHITE, lineHeight: 1.08 }, `US$${priceOf('amaru')}`),
@@ -205,7 +219,7 @@ export function buildCard(card, date, mode = 'live') {
       text({ fontSize: 32, color: SOFT, marginLeft: 20 }, 'a month for the same relay job'),
     ),
     // relays
-    h('div', { display: 'flex', flexDirection: 'column', marginTop: 22 },
+    h('div', { display: 'flex', flexDirection: 'column', marginTop: 16 },
       ROW_ORDER.filter((id) => nodes[id]).map((id, i) => row(id, nodes[id], unit, maxPrice, mode, i === 0)),
     ),
     // footer

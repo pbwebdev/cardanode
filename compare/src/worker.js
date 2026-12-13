@@ -212,12 +212,13 @@ async function handleOg(request, env, ctx, url, date) {
     if (hit) return hit;
   }
   let png = null;
+  let card = null;
   try {
     const [summary, series] = await Promise.all([
       cachedJson('summary', env, ctx, url.origin, '7d'),
       cachedJson('series', env, ctx, url.origin, '7d'),
     ]);
-    const card = cardFigures(JSON.parse(summary), JSON.parse(series));
+    card = cardFigures(JSON.parse(summary), JSON.parse(series));
     // Loaded on demand: keeps the wasm renderer out of every other request and out of Node tests.
     const { renderOgPng } = await import('./lib/og.js');
     png = await renderOgPng(card, { date, env });
@@ -225,7 +226,11 @@ async function handleOg(request, env, ctx, url, date) {
     console.error('og render failed', err && err.name, err && err.message);
   }
   if (png) {
-    const res = new Response(png, { headers: { 'content-type': 'image/png', 'cache-control': future ? 'no-store' : 'public, max-age=86400' } });
+    // A card with a missing figure (say, in the hour after a ledger change) is kept
+    // for 10 minutes, not the whole day, so the figures fill in once readings arrive.
+    const complete = Object.values(card.nodes).every((n) => n.rss_gb !== null && n.cpu_cores !== null && n.within1_pct !== null);
+    const maxAge = complete ? 86400 : 600;
+    const res = new Response(png, { headers: { 'content-type': 'image/png', 'cache-control': future ? 'no-store' : `public, max-age=${maxAge}` } });
     if (cache) ctx.waitUntil(cache.put(key, res.clone()));
     return res;
   }
