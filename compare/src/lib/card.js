@@ -46,6 +46,16 @@ export function usageFrom(history, from, to) {
   return start !== null && start > from ? start : null;
 }
 
+// How long a rendered card may be cached, in seconds. A missing figure: 10
+// minutes, so it fills in once readings arrive. Under a day of readings since a
+// ledger change: an hour, so the figures firm up as hours are added. Else a day.
+export function cardMaxAge(card) {
+  const nodes = Object.values((card && card.nodes) || {});
+  if (!nodes.length || nodes.some((n) => n.rss_gb === null || n.cpu_cores === null || n.within1_pct === null)) return 600;
+  if (nodes.some((n) => n.usage_from !== null && n.hours < 24)) return 3600;
+  return 86400;
+}
+
 export function cardFigures(summary, series, ledger = LEDGER) {
   const nodes = {};
   const from = summary && nn(summary.from) ? summary.from : null;

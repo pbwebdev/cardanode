@@ -29,15 +29,15 @@ export const NOTES = [
     ],
   },
   {
-    // PLACEHOLDER times: must match the Classic entry in LEDGER (src/lib/config.js).
-    // start: when cardano-node stopped for the switch. end: first reading back at the tip.
-    start: '2026-12-31T00:00:00Z',
-    end: '2026-12-31T00:30:00Z',
+    // Must match the Classic entry in LEDGER (src/lib/config.js).
+    // start: clean shutdown began. end: back at the tip.
+    start: '2026-12-13T21:41:34Z',
+    end: '2026-12-13T21:49:45Z',
     heading: 'Classic moved its ledger to disk',
     body:
-      'Classic switched cardano-node 11.1.3 from the in-memory ledger to the on-disk LSM ledger. Amaru already keeps its ledger on disk, so the two relays now compare like for like. Node RAM is lower from this point, so Classic readings from before the switch and after it are not directly comparable.',
+      'Classic switched cardano-node 11.1.3 from the in-memory ledger to the on-disk LSM ledger. Amaru already keeps its ledger on disk, so the two relays now compare like for like. The switch was a planned restart: the node was offline for about 8 minutes and did not need to resync. Node RAM is lower from this point, so Classic readings from before the switch and after it are not directly comparable.',
     events: [
-      { node: 'classic', kind: 'restart', from: '2026-12-31T00:00:00Z', to: '2026-12-31T00:30:00Z', label: 'ledger moved to disk (see note)' },
+      { node: 'classic', kind: 'restart', from: '2026-12-13T21:41:34Z', to: '2026-12-13T22:00:00Z', label: 'ledger moved to disk (see note)' },
     ],
   },
 ];

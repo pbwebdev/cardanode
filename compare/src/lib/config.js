@@ -15,9 +15,9 @@ export const NODE_ORDER = ['classic', 'amaru'];
 export const LEDGER = {
   classic: [
     { from: null, value: 'in memory' },
-    // PLACEHOLDER times (a date that has not come yet, so nothing shows early):
-    // replace with the real switch time and back-at-tip time before this goes live.
-    { from: '2026-12-31T00:00:00Z', settled: '2026-12-31T00:30:00Z', value: 'on disk (LSM)' },
+    // LSM switch: clean shutdown began 21:41:34Z, started on LSM 21:48:29Z,
+    // back at the tip 21:49:45Z (14 Dec 2026, 7:41 to 7:49 am AEST).
+    { from: '2026-12-13T21:41:34Z', settled: '2026-12-13T21:49:45Z', value: 'on disk (LSM)' },
   ],
   amaru: [{ from: null, value: 'on disk' }],
 };

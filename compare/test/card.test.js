@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cardFigures, ledgerAt, usageFrom } from '../src/lib/card.js';
+import { cardFigures, cardMaxAge, ledgerAt, usageFrom } from '../src/lib/card.js';
 import { buildCard, DEFAULT_CARD, fmtGb, fmtCores, fmtPct, fmtSince } from '../src/lib/og-template.js';
 import { LEDGER } from '../src/lib/config.js';
 import { NOTES } from '../src/notes-data.js';
@@ -139,4 +139,22 @@ test('ledger changes and their notes use the same times', () => {
       assert.ok((note.events || []).some((l) => l.node === node && l.from === e.from), 'note labels the restart');
     }
   }
+});
+
+test('card cache time: short while figures are missing or building', () => {
+  assert.equal(cardMaxAge(cardFigures(summary, series, NO_CHANGE)), 86400);
+  // 4 hours since the switch
+  assert.equal(cardMaxAge(cardFigures(summary, series, SWITCH)), 3600);
+  // switched, no readings since yet
+  assert.equal(cardMaxAge(cardFigures({ ...summary, to: T0 + 8 * H + 1800 }, upTo(T0 + 8 * H + 1800), SWITCH)), 600);
+  assert.equal(cardMaxAge(null), 600);
+});
+
+test('the shipped LSM switch: Classic on disk (LSM) from 8 am AEST 14 Dec, Amaru on disk', () => {
+  const at = sec('2026-12-14T03:00:00Z');
+  assert.equal(ledgerAt(LEDGER.classic, sec('2026-12-13T21:00:00Z')).value, 'in memory');
+  assert.equal(ledgerAt(LEDGER.classic, at).value, 'on disk (LSM)');
+  assert.equal(ledgerAt(LEDGER.amaru, at).value, 'on disk');
+  assert.equal(fmtSince(usageFrom(LEDGER.classic, at - 7 * 86400, at)), 'since 14 Dec, 8 am AEST');
+  assert.equal(usageFrom(LEDGER.classic, sec('2026-12-21T23:00:00Z') - 7 * 86400, sec('2026-12-21T23:00:00Z')), null);
 });

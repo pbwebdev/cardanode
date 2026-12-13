@@ -19,7 +19,7 @@ import { hasLabelMismatch } from './lib/validate.js';
 import { processIngest } from './lib/ingest.js';
 import { getSummary, getSeries, parseRange } from './lib/api.js';
 import { escapeJsonForScript, ogDate, validOgDate, stampedUrl, robotsTxt, sitemapXml } from './lib/html.js';
-import { cardFigures } from './lib/card.js';
+import { cardFigures, cardMaxAge } from './lib/card.js';
 import { OG_DESIGN } from './lib/og-template.js';
 
 const DEFAULT_PROD_HOST = 'compare.cardanode.com.au';
@@ -226,10 +226,8 @@ async function handleOg(request, env, ctx, url, date) {
     console.error('og render failed', err && err.name, err && err.message);
   }
   if (png) {
-    // A card with a missing figure (say, in the hour after a ledger change) is kept
-    // for 10 minutes, not the whole day, so the figures fill in once readings arrive.
-    const complete = Object.values(card.nodes).every((n) => n.rss_gb !== null && n.cpu_cores !== null && n.within1_pct !== null);
-    const maxAge = complete ? 86400 : 600;
+    // Shorter than a day while figures are missing or still building after a ledger change.
+    const maxAge = cardMaxAge(card);
     const res = new Response(png, { headers: { 'content-type': 'image/png', 'cache-control': future ? 'no-store' : `public, max-age=${maxAge}` } });
     if (cache) ctx.waitUntil(cache.put(key, res.clone()));
     return res;
