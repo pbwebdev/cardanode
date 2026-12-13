@@ -101,7 +101,7 @@ test('series carries the notes in range and the event labels', () => {
   ];
   const nowS = sec('2026-12-13T10:00:00Z');
   const s = buildSeries({ range: '7d', from: nowS - 7 * 86400, nowS, hourlyByLabel: {}, rawByLabel: {}, events, notes });
-  assert.deepEqual(s.events.map((e) => e.note), ['out of memory (see note)', 'server rebooted during the database check', undefined]);
+  assert.deepEqual(s.events.map((e) => e.note), ['out of memory (see note)', 'server rebooted during the resync', undefined]);
   assert.ok(!('note' in s.events[2]));
   assert.equal(s.notes.length, 1);
   assert.equal(s.notes[0].heading, 'Classic out of sync for about 5 hours');

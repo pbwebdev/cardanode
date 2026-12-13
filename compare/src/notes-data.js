@@ -22,10 +22,10 @@ export const NOTES = [
     end: '2026-12-13T03:20:00Z',
     heading: 'Classic out of sync for about 5 hours',
     body:
-      "Classic ran out of memory and the operating system stopped cardano-node. It restarted a minute later, but because it hadn't shut down cleanly, it had to check its whole block database (9,514 chunks) before it could rejoin the network. During the check it had no peers and didn't follow the chain, so tip lag grew by about 5 minutes every 5 minutes, and peer connections and bandwidth dropped. The server was rebooted partway through, which started the check again. Uptime still counts these hours as up, because the node program was running, and block delay leaves them out. Since then the server has 8 GB of swap memory, to give it room for memory spikes.",
+      'Classic ran out of memory while we were decommissioning the Blockfrost Icebreakers node on the same server. The node restarted and had to resync before it could rejoin the network, and a server reboot partway through started the resync again. Since the node was resyncing, tip lag kept increasing and peer connections dropped to 0 until it caught up. Uptime still counts these hours as up, because the node program was running, and block delay leaves them out.',
     events: [
       { node: 'classic', kind: 'restart', from: '2026-12-12T22:25:42Z', to: '2026-12-12T22:45:00Z', label: 'out of memory (see note)' },
-      { node: 'classic', kind: 'restart', from: '2026-12-13T00:26:53Z', to: '2026-12-13T00:45:00Z', label: 'server rebooted during the database check' },
+      { node: 'classic', kind: 'restart', from: '2026-12-13T00:26:53Z', to: '2026-12-13T00:45:00Z', label: 'server rebooted during the resync' },
     ],
   },
 ];
