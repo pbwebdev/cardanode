@@ -2,6 +2,7 @@
 import { NODES, NODE_ORDER, DELAY_SOURCE, BUCKET_HOURS, MAX_BUCKETS, LIVE_WINDOW_S } from './config.js';
 import { median, round, ratio } from './stats.js';
 import { delayCounted } from './rollup.js';
+import { notesInRange, eventLabel } from './notes.js';
 
 const nn = (v) => v !== null && v !== undefined;
 const SUM_COLS = [
@@ -192,7 +193,8 @@ export function rawSeries(label, samples) {
 }
 
 // rawByLabel only for 24h. For other ranges hourlyByLabel is used.
-export function buildSeries({ range, from, nowS, hourlyByLabel, rawByLabel, events }) {
+// notes: parsed notes (lib/notes.js). They label events and list the notes in range.
+export function buildSeries({ range, from, nowS, hourlyByLabel, rawByLabel, events, notes = [] }) {
   let step;
   let bucketHours = 1;
   if (range === '24h') step = 300;
@@ -211,6 +213,12 @@ export function buildSeries({ range, from, nowS, hourlyByLabel, rawByLabel, even
   }
   return {
     range, from, to: nowS, generated: nowS, step, nodes,
-    events: events.map((e) => ({ label: e.label, ts: e.ts, kind: e.kind, version: e.version })),
+    events: events.map((e) => {
+      const out = { label: e.label, ts: e.ts, kind: e.kind, version: e.version };
+      const note = eventLabel(e, notes);
+      if (note !== null) out.note = note;
+      return out;
+    }),
+    notes: notesInRange(notes, from, nowS),
   };
 }

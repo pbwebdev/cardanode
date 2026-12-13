@@ -2,6 +2,11 @@
 import { NODE_ORDER, RANGE_SECONDS, DEFAULT_RANGE } from './config.js';
 import { buildSummary, buildSeries } from './summary.js';
 import * as store from './db.js';
+import { parseNotes } from './notes.js';
+import { NOTES } from '../notes-data.js';
+
+// Checked once per isolate. The tests fail on any problem, so none reach a deploy.
+const PARSED_NOTES = parseNotes(NOTES).notes;
 
 export function parseRange(value) {
   if (value === null || value === undefined) return DEFAULT_RANGE;
@@ -48,5 +53,6 @@ export async function getSeries(db, range, nowS) {
     hourlyByLabel: groupBy(data.hourly, 'label'),
     rawByLabel: data.raw,
     events: data.events,
+    notes: PARSED_NOTES,
   });
 }

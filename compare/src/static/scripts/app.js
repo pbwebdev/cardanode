@@ -1,6 +1,6 @@
 // Page controller: range control, data fetching, refresh, status line, events list.
 
-import { el, clear, isNum, fmtDateTime, plural, NODE_ORDER } from './util.js';
+import { el, clear, isNum, fmtDateTime, fmtTime, plural, NODE_ORDER } from './util.js';
 import { renderCards } from './cards.js';
 import { createCharts, eventText } from './charts.js';
 
@@ -62,10 +62,29 @@ function renderStatus() {
   statusLine.textContent = 'Last reading ' + fmtDateTime(lastTs) + '. ' + span + ' of data so far.';
 }
 
+// "13 Dec 2026, 8:25 am to 1:20 pm", with the date again when the end is on another day.
+function noteWhen(n) {
+  const start = fmtDateTime(n.start);
+  if (!isNum(n.end) || n.end === n.start) return start;
+  const sameDay = new Date(n.start * 1000).toDateString() === new Date(n.end * 1000).toDateString();
+  return start + ' to ' + (sameDay ? fmtTime(n.end) : fmtDateTime(n.end));
+}
+
+function noteItem(n) {
+  const head = el('p', { class: 'note-head' });
+  head.appendChild(el('span', { class: 'note-when', text: noteWhen(n) + ': ' }));
+  head.appendChild(el('strong', { text: n.heading }));
+  const li = el('li', { class: 'event-note' });
+  li.appendChild(head);
+  li.appendChild(el('p', { class: 'note-body', text: n.body }));
+  return li;
+}
+
 function renderEvents() {
   clear(eventsBody);
   const events = (series && series.events) || [];
-  if (!events.length) {
+  const notes = ((series && series.notes) || []).filter((n) => isNum(n.start) && typeof n.heading === 'string');
+  if (!events.length && !notes.length) {
     eventsBody.appendChild(el('p', { class: 'note', text: 'None in this range.' }));
     return;
   }
@@ -74,10 +93,16 @@ function renderEvents() {
     const n = summary && summary.nodes && summary.nodes[id];
     names[id] = (n && n.name) || id;
   }
-  const list = el('ul', { class: 'event-list' });
-  for (const ev of events.slice().sort((a, b) => b.ts - a.ts)) {
-    list.appendChild(el('li', { text: fmtDateTime(ev.ts) + ': ' + eventText(ev, names) }));
+  // Events and notes in one list, newest first. A note sorts by its start.
+  const items = [];
+  for (const ev of events) {
+    const label = typeof ev.note === 'string' && ev.note ? ', ' + ev.note : '';
+    items.push({ ts: ev.ts, node: el('li', { text: fmtDateTime(ev.ts) + ': ' + eventText(ev, names) + label }) });
   }
+  for (const n of notes) items.push({ ts: n.start, node: noteItem(n) });
+  items.sort((a, b) => b.ts - a.ts);
+  const list = el('ul', { class: 'event-list' });
+  for (const it of items) list.appendChild(it.node);
   eventsBody.appendChild(list);
 }
 
