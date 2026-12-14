@@ -120,10 +120,14 @@ test('card text: figures shown, windows named, house rules kept', () => {
   assert.ok(!plain.some((x) => x.startsWith('since ')));
   assert.ok(!plain.includes('last 7 days'));
   const fallback = strings(buildCard(DEFAULT_CARD, '', 'default')).join(' | ');
+  // Server details on the card are price, CPU, RAM and disk only.
+  for (const n of Object.values(cardFigures(summary, series, SWITCH).nodes)) {
+    assert.deepEqual(Object.keys(n.spec).sort(), ['cpu', 'disk_gb', 'price_usd_month', 'ram_gb']);
+  }
   for (const t of [all, fallback]) {
     assert.ok(!/[–—]/.test(t), 'no en or em dashes');
     assert.ok(!/\b(faster|slower|better|worse|wins?|beats?)\b/i.test(t), 'no verdicts');
-    assert.ok(!/\b(sydney|frankfurt|europe|gold coast|australia|germany|swap)\b/i.test(t), 'no locations or swap');
+    assert.ok(!/\bswap\b/i.test(t), 'no mention of swap');
     assert.ok(!/\b\d{1,3}(\.\d{1,3}){3}\b/.test(t), 'no IP addresses');
     assert.ok(!/median delay|p95|95th/i.test(t), 'no Amaru only delay figures');
   }

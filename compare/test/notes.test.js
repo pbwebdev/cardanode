@@ -52,7 +52,7 @@ test('bad notes are reported and left out', () => {
     { ...good, heading: '  ' },
     { ...good, body: 42 },
     { ...good, events: 'nope' },
-    { ...good, events: [{ ...good.events[0], node: 'sydney' }] },
+    { ...good, events: [{ ...good.events[0], node: 'relay3' }] },
     { ...good, events: [{ ...good.events[0], kind: 'reboot' }] },
     { ...good, events: [{ ...good.events[0], to: '2026-12-12T22:00:00Z' }] },
     { ...good, events: [{ ...good.events[0], label: '' }] },
